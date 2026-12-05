@@ -10,7 +10,11 @@ load_dotenv()
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "mysql+pymysql://root:123456@localhost:3306/flashcard_db?charset=utf8mb4",
-)
+).strip()
+
+# Render 的 PostgreSQL 连接串可能以 postgres:// 开头，SQLAlchemy 需要 postgresql://
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
 
 # 2. 建立引擎
 #    - check_same_thread 是 SQLite 专用参数，MySQL 不需要，所以按方言区分
