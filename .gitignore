@@ -1,0 +1,24 @@
+# 忽略虚拟环境
+venv/
+
+# 忽略敏感配置文件（不要把密码传上去）
+.env
+.env.*
+!.env.example
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 忽略本地数据库文件
+*.db
+
+# 前端依赖与构建产物
+node_modules/
+dist/
+.vite/
+
+# 日志与系统文件
+*.log
+.DS_Store
+Thumbs.db
