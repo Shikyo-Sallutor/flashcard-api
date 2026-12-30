@@ -5,6 +5,7 @@ venv/
 .env
 .env.*
 !.env.example
+!frontend/.env.production
 
 # Python 缓存
 __pycache__/
