@@ -10,6 +10,7 @@ cryptography==50.0.2
 opentelemetry-api==1.45.1
 passlib[bcrypt]==1.9.5
 pydantic==2.14.1
+psycopg[binary]
 psycopg2-binary==2.9.10
 PyMySQL==1.2.4
 pydantic-settings==2.16.0

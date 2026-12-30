@@ -16,9 +16,12 @@ if not DATABASE_URL:
         "云端 PostgreSQL 使用 postgresql://用户名:密码@主机:5432/数据库名"
     )
 
-# Render / Railway 的 PostgreSQL 连接串可能以 postgres:// 开头，SQLAlchemy 需要 postgresql://
+# 云端 PostgreSQL 统一使用 psycopg 3 驱动：
+# postgres:// 与 postgresql:// 都转换成 postgresql+psycopg://
 if DATABASE_URL.startswith("postgres://"):
-    DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgres://"):]
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = "postgresql+psycopg://" + DATABASE_URL[len("postgresql://"):]
 
 # 2. 建立引擎
 #    - check_same_thread 是 SQLite 专用参数，MySQL 不需要，所以按方言区分
