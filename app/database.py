@@ -19,6 +19,9 @@ if not DATABASE_URL:
 # Render / Railway 的 PostgreSQL 连接串可能以 postgres:// 开头，SQLAlchemy 需要 postgresql://
 if DATABASE_URL.startswith("postgres://"):
     DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
+# SQLAlchemy 2.1 默认使用 psycopg 3，这里明确指定已安装的 psycopg2
+if DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 # 2. 建立引擎
 #    - check_same_thread 是 SQLite 专用参数，MySQL 不需要，所以按方言区分
